@@ -3,58 +3,80 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Marcos Queiroz — Desenvolvedor Fullstack Sênior | Portfólio & Snake 3D</title>
-  <meta name="description" content="Portfólio interativo de Antonio Marcos Queiroz (@am-castro) — Desenvolvedor Fullstack Sênior (Angular, Java, Spring Boot, Flutter, Figma) com jogo Nokia Snake 3D retrô e Modo Automático." />
+  <title>am-castro / Marcos Queiroz — Desenvolvedor Fullstack Sênior</title>
+  <meta name="description" content="Portfólio de Antonio Marcos Castro (Marcos Queiroz / @am-castro) — Desenvolvedor Fullstack Sênior: Angular (v9–v22), Java, Spring Boot, Flutter, Go, Python, C, PHP, Shell e SQL/NoSQL." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./assets/css/portfolio.css" />
 </head>
 <body>
-  <!-- Sticky Top Navigation -->
-  <header class="topbar">
-    <a class="brand" href="#inicio" aria-label="Marcos Queiroz Home">
-      <span class="brand__mark">AM</span>
-      <span class="brand__name">Marcos Queiroz</span>
-      <span class="brand__tag">// @am-castro</span>
-    </a>
+  <!-- Classic GitHub Top Header -->
+  <header class="gh-header">
+    <div class="gh-header__inner">
+      <a class="gh-brand" href="#overview" aria-label="am-castro portfolio">
+        <svg class="gh-octo" viewBox="0 0 16 16" width="24" height="24" fill="currentColor" aria-hidden="true">
+          <path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/>
+        </svg>
+        <span class="gh-crumb">
+          <span class="gh-crumb__user">am-castro</span>
+          <span class="gh-crumb__sep">/</span>
+          <strong class="gh-crumb__repo">portfolio</strong>
+        </span>
+      </a>
 
-    <nav class="nav-links" aria-label="Seções do portfólio">
-      <a href="#inicio" data-i18n="nav.home">Início</a>
-      <a href="#sobre" data-i18n="nav.about">Sobre</a>
-      <a href="#skills" data-i18n="nav.skills">Skills</a>
-      <a href="#projetos" data-i18n="nav.projects">Projetos</a>
-      <a href="#servicos" data-i18n="nav.services">Serviços</a>
-      <a href="#contato" data-i18n="nav.contact">Contato</a>
-    </nav>
+      <div class="gh-header__actions">
+        <button type="button" class="gh-btn gh-btn--green gh-auto-trigger" id="navAutoModeBtn">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span class="btn-label" data-i18n="nav.automode">Modo automático</span>
+        </button>
 
-    <div class="topbar-actions">
-      <button type="button" class="btn-auto" id="navAutoModeBtn" aria-label="Alternar Modo Automático">
-        <span class="pulse-dot" aria-hidden="true"></span>
-        <span class="btn-label" data-i18n="nav.automode">Modo automático</span>
-      </button>
-
-      <div class="lang-switch" role="group" aria-label="Idioma">
-        <button type="button" data-lang-btn="pt" class="is-active" aria-pressed="true">PT</button>
-        <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" data-lang-btn="pt" class="is-active" aria-pressed="true">PT</button>
+          <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+        </div>
       </div>
     </div>
+
+    <!-- Classic GitHub Repo Underline Tabs -->
+    <nav class="gh-subnav" aria-label="Navegação do portfólio">
+      <div class="gh-subnav__inner">
+        <a class="gh-tab is-active" href="#overview">
+          <svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.06 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Zm7.251 10.324.004-5.073-.002-2.253A2.25 2.25 0 0 0 5.003 2.5H1.5v9h3.757a3.75 3.75 0 0 1 1.994.574ZM8.755 4.75l-.004 7.322a3.752 3.752 0 0 1 1.992-.572H14.5v-9h-3.495a2.25 2.25 0 0 0-2.25 2.25Z"/></svg>
+          <span data-i18n="nav.overview">Visão geral</span>
+        </a>
+        <a class="gh-tab" href="#projects">
+          <svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8Z"/></svg>
+          <span data-i18n="nav.projects">Projetos</span>
+          <span class="gh-counter">5</span>
+        </a>
+        <a class="gh-tab" href="#stack">
+          <svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="m11.28 3.22 4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734L13.94 8l-3.72-3.72a.749.749 0 0 1 .326-1.275.749.749 0 0 1 .734.215Zm-6.56 0a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042L2.06 8l3.72 3.72a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L.47 8.53a.75.75 0 0 1 0-1.06Z"/></svg>
+          <span data-i18n="nav.stack">Stack</span>
+          <span class="gh-counter">38</span>
+        </a>
+        <a class="gh-tab" href="#experience">
+          <svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M11.93 8.5a4.002 4.002 0 0 1-7.86 0H.75a.75.75 0 0 1 0-1.5h3.32a4.002 4.002 0 0 1 7.86 0h3.32a.75.75 0 0 1 0 1.5Zm-1.43-.75a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0Z"/></svg>
+          <span data-i18n="nav.experience">Trajetória</span>
+        </a>
+      </div>
+    </nav>
   </header>
 
-  <!-- Floating Auto Mode Showcase Bar -->
+  <!-- Floating Auto Mode Bar -->
   <aside class="auto-bar" id="autoModeBar" aria-live="polite">
     <div class="auto-bar__top">
       <div class="auto-bar__meta">
         <span class="auto-bar__badge" data-i18n="auto.bar.label">MODO AUTOMÁTICO</span>
-        <span class="auto-bar__step" id="autoStepLabel">Boas-vindas &amp; Perfil</span>
-        <span class="auto-bar__counter" id="autoStepCounter">1/11</span>
+        <span class="auto-bar__step" id="autoStepLabel">Perfil &amp; Visão Geral</span>
+        <span class="auto-bar__counter" id="autoStepCounter">1/9</span>
       </div>
       <div class="auto-bar__controls">
-        <button type="button" id="autoPrevBtn" title="Anterior" aria-label="Capítulo anterior">◀</button>
-        <button type="button" id="autoPauseBtn" title="Pausar/Retomar" aria-label="Pausar ou retomar">❚❚</button>
-        <button type="button" id="autoNextBtn" title="Próximo" aria-label="Próximo capítulo">▶</button>
-        <button type="button" id="autoSpeedBtn" title="Velocidade" aria-label="Alterar velocidade">1x</button>
-        <button type="button" id="autoStopBtn" title="Encerrar" aria-label="Parar modo automático">✕</button>
+        <button type="button" id="autoPrevBtn" aria-label="Anterior">◀</button>
+        <button type="button" id="autoPauseBtn" aria-label="Pausar ou retomar">❚❚</button>
+        <button type="button" id="autoNextBtn" aria-label="Próximo">▶</button>
+        <button type="button" id="autoSpeedBtn" aria-label="Velocidade">1x</button>
+        <button type="button" id="autoStopBtn" aria-label="Parar">✕</button>
       </div>
     </div>
     <div class="auto-bar__track">
@@ -62,207 +84,149 @@
     </div>
   </aside>
 
-  <!-- Main Split Layout: Editorial Portfolio + Fixed 3D Nokia Snake Console -->
+  <!-- Split Desk: Classic GitHub Developer Portfolio (Left) + Physical Nokia 3310 3D Snake (Right) -->
   <div class="workspace">
     <main class="portfolio-stage">
-      <!-- HERO -->
-      <section class="section hero" id="inicio">
-        <div class="hero-grid">
+      <!-- OVERVIEW / PROFILE README BOX -->
+      <section class="gh-section" id="overview">
+        <div class="gh-box">
+          <div class="gh-box__header">
+            <span class="gh-filepath">am-castro / <strong>README.md</strong></span>
+            <span class="gh-meta-pill">Fortaleza, CE · F13 Tecnologia · UECE</span>
+          </div>
+
+          <div class="gh-box__body profile-body">
+            <div class="profile-top">
+              <img class="profile-avatar" src="./assets/images/profile.jpeg" alt="Antonio Marcos Castro" />
+              <div class="profile-identity">
+                <div class="profile-name-row">
+                  <h1 class="profile-name">Antonio Marcos Castro</h1>
+                  <span class="profile-handle">@am-castro · Marcos Queiroz</span>
+                </div>
+                <p class="profile-role" data-i18n="profile.role">Desenvolvedor Fullstack Sênior</p>
+                <p class="profile-bio" data-i18n-html="profile.bio"></p>
+
+                <div class="profile-actions">
+                  <button type="button" class="gh-btn gh-btn--green gh-auto-trigger" id="heroAutoModeBtn">
+                    <span class="pulse-dot" aria-hidden="true"></span>
+                    <span class="btn-label" data-i18n="profile.cta.auto">Modo automático</span>
+                  </button>
+                  <a class="gh-btn" href="https://github.com/am-castro" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                  <a class="gh-btn" href="https://www.linkedin.com/in/angular-engineer/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+                  <button type="button" class="gh-btn" data-copy-email>
+                    <span class="copy-label" data-i18n="profile.cta.copy">Copiar e-mail</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="profile-callout" data-i18n-html="profile.game.note"></div>
+          </div>
+        </div>
+
+        <!-- Classic GitHub Contribution Mosaic (pulses when you eat food in Nokia Snake 3D!) -->
+        <div class="gh-box contrib-box">
+          <div class="contrib-header">
+            <span class="contrib-title" data-i18n="contrib.title">Atividade &amp; Domínio Técnico</span>
+            <span class="contrib-legend">
+              <span data-i18n="contrib.legend.less">Menos</span>
+              <i class="contrib-cell l0"></i>
+              <i class="contrib-cell l1"></i>
+              <i class="contrib-cell l2"></i>
+              <i class="contrib-cell l3"></i>
+              <i class="contrib-cell l4"></i>
+              <span data-i18n="contrib.legend.more">Mais</span>
+            </span>
+          </div>
+          <div class="contrib-grid" id="contribGrid" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <!-- PINNED PROJECTS (Ordered strictly by recruiter impact) -->
+      <section class="gh-section" id="projects">
+        <div class="gh-sec-head">
+          <h2 class="gh-sec-title" data-i18n="projects.title">Projetos em destaque</h2>
+          <p class="gh-sec-sub" data-i18n="projects.subtitle"></p>
+        </div>
+
+        <div class="repo-grid" id="projectsGrid"></div>
+      </section>
+
+      <!-- FULL POLYGLOT STACK MATRIX (All visible at once, zero hidden tabs) -->
+      <section class="gh-section" id="stack">
+        <div class="gh-sec-head">
+          <h2 class="gh-sec-title" data-i18n="stack.title">Stack &amp; Linguagens</h2>
+          <p class="gh-sec-sub" data-i18n="stack.subtitle"></p>
+        </div>
+
+        <div class="gh-box">
+          <div class="gh-box__header">
+            <span class="gh-filepath">am-castro / <strong>stack.json</strong></span>
+            <span class="gh-meta-pill">Angular v9→v22 · Java · Go · Flutter · Python · SQL/NoSQL</span>
+          </div>
+
+          <!-- Classic GitHub Language Ratio Bar -->
+          <div class="gh-lang-bar" aria-hidden="true">
+            <span style="width:20%;background:#dd0031" title="Angular (v9–v22)"></span>
+            <span style="width:20%;background:#b07219" title="Java / Spring Boot"></span>
+            <span style="width:14%;background:#3178c6" title="TypeScript"></span>
+            <span style="width:10%;background:#00add8" title="Go"></span>
+            <span style="width:10%;background:#3572a5" title="Python"></span>
+            <span style="width:9%;background:#02569b" title="Flutter / Dart"></span>
+            <span style="width:7%;background:#4f5d95" title="PHP"></span>
+            <span style="width:5%;background:#555555" title="C"></span>
+            <span style="width:5%;background:#89e051" title="Shell"></span>
+          </div>
+
+          <div class="gh-box__body stack-matrix" id="stackMatrix"></div>
+        </div>
+      </section>
+
+      <!-- EXPERIENCE & EDUCATION (Git Commit Timeline Style) -->
+      <section class="gh-section" id="experience">
+        <div class="gh-sec-head">
+          <h2 class="gh-sec-title" data-i18n="exp.title">Experiência &amp; Formação</h2>
+          <p class="gh-sec-sub" data-i18n="exp.subtitle"></p>
+        </div>
+
+        <div class="gh-box">
+          <div class="gh-box__header">
+            <span class="gh-filepath"><code>git log --career --oneline</code></span>
+          </div>
+          <div class="gh-box__body timeline" id="experienceList"></div>
+        </div>
+      </section>
+
+      <!-- DIRECT CONTACT FOOTER -->
+      <footer class="gh-footer">
+        <div class="gh-footer__contact">
           <div>
-            <div class="status-chip">
-              <span class="status-chip__dot" aria-hidden="true"></span>
-              <span data-i18n="hero.badge">Desenvolvedor Sênior @ F13 Tecnologia • Fortaleza, CE</span>
-            </div>
-
-            <h1 class="hero-title">
-              <span data-i18n="hero.title.pre">Engenharia de software com</span>
-              <span class="hero-title__accent" data-i18n="hero.title.accent">precisão, segurança e criatividade.</span>
-            </h1>
-
-            <p class="hero-subtitle" data-i18n-html="hero.subtitle">
-              Olá! Sou <strong>Antonio Marcos Queiroz</strong> (<code>@am-castro</code>), graduando em Ciência da Computação na <strong>UECE</strong>. Construo aplicações web, mobile e desktop de alto impacto com <strong>Angular</strong>, <strong>Java / Spring Boot</strong> e <strong>Figma</strong>.
-            </p>
-
-            <div class="hero-actions">
-              <button type="button" class="btn-primary" id="heroAutoModeBtn">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-                <span class="btn-label" data-i18n="hero.cta.auto">Ativar Modo Automático</span>
-              </button>
-
-              <a class="btn-secondary" href="#projetos" data-i18n="hero.cta.projects">Explorar Projetos</a>
-
-              <a class="btn-secondary" href="https://github.com/am-castro" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                GitHub
-              </a>
-              <a class="btn-secondary" href="https://www.linkedin.com/in/angular-engineer/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                LinkedIn
-              </a>
-            </div>
-
-            <div class="hero-tip">
-              <span class="hero-tip__icon" aria-hidden="true">▣</span>
-              <span data-i18n-html="hero.game.hint">
-                <strong>Dica interativa:</strong> ative o <em>Modo Automático</em> para o portfólio apresentar minhas skills e projetos sozinho enquanto você joga <strong>Nokia Snake 3D</strong> ao lado com fases retrô.
-              </span>
-            </div>
+            <strong data-i18n="contact.title">Contato direto</strong>
+            <p data-i18n="contact.desc"></p>
           </div>
-
-          <figure class="avatar-frame" style="margin: 0;">
-            <img src="./assets/images/profile.jpeg" alt="Antonio Marcos Queiroz" />
-            <figcaption class="avatar-frame__tag">FORTALEZA • BR</figcaption>
-          </figure>
-        </div>
-
-        <div class="hero-stats">
-          <div class="stat-card">
-            <span class="stat-card__label" data-i18n="hero.stat.role.label">Atuação</span>
-            <span class="stat-card__val" data-i18n="hero.stat.role.val">Dev Sênior</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-card__label" data-i18n="hero.stat.edu.label">Formação</span>
-            <span class="stat-card__val" data-i18n="hero.stat.edu.val">C. Computação • UECE</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-card__label" data-i18n="hero.stat.stack.label">Core Stack</span>
-            <span class="stat-card__val" data-i18n="hero.stat.stack.val">Angular • Java • TS</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- SOBRE -->
-      <section class="section" id="sobre">
-        <div class="section-head">
-          <span class="eyebrow" data-i18n="about.eyebrow">01 // PERFIL</span>
-          <h2 class="section-title" data-i18n="about.title">Sobre mim</h2>
-        </div>
-
-        <div class="about-copy">
-          <p data-i18n-html="about.p1"></p>
-          <p data-i18n-html="about.p2"></p>
-          <p data-i18n-html="about.p3"></p>
-        </div>
-
-        <div class="about-pillars">
-          <article class="pillar-card">
-            <h3 data-i18n="about.card1.title">F13 Tecnologia</h3>
-            <p data-i18n="about.card1.desc"></p>
-          </article>
-          <article class="pillar-card">
-            <h3 data-i18n="about.card2.title">UECE • Fortaleza</h3>
-            <p data-i18n="about.card2.desc"></p>
-          </article>
-          <article class="pillar-card">
-            <h3 data-i18n="about.card3.title">Foco em IA &amp; UX</h3>
-            <p data-i18n="about.card3.desc"></p>
-          </article>
-        </div>
-      </section>
-
-      <!-- SKILLS -->
-      <section class="section" id="skills">
-        <div class="section-head">
-          <span class="eyebrow" data-i18n="skills.eyebrow">02 // ARSENAL TÉCNICO</span>
-          <h2 class="section-title" data-i18n="skills.title">Skills &amp; Stack</h2>
-          <p class="section-subtitle" data-i18n="skills.subtitle"></p>
-        </div>
-
-        <div class="filter-row" id="skillTabs" role="tablist" aria-label="Categorias de habilidades"></div>
-        <div class="skills-grid" id="skillsGrid"></div>
-      </section>
-
-      <!-- PROJETOS -->
-      <section class="section" id="projetos">
-        <div class="section-head">
-          <span class="eyebrow" data-i18n="projects.eyebrow">03 // PORTFÓLIO</span>
-          <h2 class="section-title" data-i18n="projects.title">Projetos &amp; Soluções</h2>
-          <p class="section-subtitle" data-i18n="projects.subtitle"></p>
-        </div>
-
-        <div class="filter-row" id="projectFilters" aria-label="Filtro de projetos"></div>
-        <div class="projects-grid" id="projectsGrid"></div>
-      </section>
-
-      <!-- SERVIÇOS -->
-      <section class="section" id="servicos">
-        <div class="section-head">
-          <span class="eyebrow" data-i18n="services.eyebrow">04 // COMO POSSO AJUDAR</span>
-          <h2 class="section-title" data-i18n="services.title">Serviços</h2>
-          <p class="section-subtitle" data-i18n="services.subtitle"></p>
-        </div>
-
-        <div class="services-grid" id="servicesGrid"></div>
-      </section>
-
-      <!-- CONTATO -->
-      <section class="section" id="contato">
-        <div class="section-head">
-          <span class="eyebrow" data-i18n="contact.eyebrow">05 // VAMOS CONVERSAR</span>
-          <h2 class="section-title" data-i18n="contact.title">Pronto para construir algo incrível?</h2>
-          <p class="section-subtitle" data-i18n="contact.subtitle"></p>
-        </div>
-
-        <div class="contact-grid">
-          <div class="contact-links">
-            <div class="contact-card">
-              <div>
-                <span class="contact-card__label">Email</span>
-                <a class="contact-card__val" href="mailto:antoniomarcos.job@gmail.com">antoniomarcos.job@gmail.com</a>
-              </div>
-              <button type="button" class="btn-mini" id="copyEmailBtn">
-                <span data-i18n="contact.copy">Copiar e-mail</span>
-              </button>
-            </div>
-
-            <a class="contact-card" href="https://www.linkedin.com/in/angular-engineer/" target="_blank" rel="noopener noreferrer">
-              <div>
-                <span class="contact-card__label">LinkedIn</span>
-                <span class="contact-card__val">linkedin.com/in/angular-engineer</span>
-              </div>
-              <span class="btn-mini">↗</span>
-            </a>
-
-            <a class="contact-card" href="https://github.com/am-castro" target="_blank" rel="noopener noreferrer">
-              <div>
-                <span class="contact-card__label">GitHub</span>
-                <span class="contact-card__val">github.com/am-castro</span>
-              </div>
-              <span class="btn-mini">↗</span>
-            </a>
-
-            <div class="contact-card">
-              <div>
-                <span class="contact-card__label">Base</span>
-                <span class="contact-card__val">Fortaleza, Ceará — Brasil</span>
-              </div>
-              <span class="btn-mini">UTC-3</span>
-            </div>
-          </div>
-
-          <form class="contact-form" id="quickMailForm">
-            <h3 data-i18n="contact.form.title">Mensagem rápida</h3>
-            <input type="text" id="contactName" required data-i18n-placeholder="contact.form.name" placeholder="Seu nome" />
-            <input type="text" id="contactSubject" required data-i18n-placeholder="contact.form.subject" placeholder="Assunto (ex: Projeto Angular / Consultoria)" />
-            <textarea id="contactMessage" rows="4" required data-i18n-placeholder="contact.form.message" placeholder="Conte um pouco sobre sua ideia..."></textarea>
-            <button type="submit" class="btn-primary" style="justify-content:center;" data-i18n="contact.form.send">
-              Abrir no cliente de e-mail
+          <div class="gh-footer__links">
+            <a class="gh-btn" href="mailto:antoniomarcos.job@gmail.com">antoniomarcos.job@gmail.com</a>
+            <button type="button" class="gh-btn" data-copy-email>
+              <span class="copy-label" data-i18n="profile.cta.copy">Copiar e-mail</span>
             </button>
-          </form>
+            <a class="gh-btn" href="https://www.linkedin.com/in/angular-engineer/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a class="gh-btn" href="https://github.com/am-castro" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
         </div>
-
-        <footer class="portfolio-footer">
-          <span data-i18n="footer.credit">Desenvolvido por Marcos Queiroz (@am-castro) • Fortaleza, CE</span>
-          <span>Three.js 3D • Web Audio API</span>
-        </footer>
-      </section>
+        <div class="gh-footer__meta">
+          <span data-i18n="footer.credit">am-castro.github.io • Antonio Marcos Queiroz • Fortaleza, CE</span>
+          <span>Three.js 3D · Web Audio API</span>
+        </div>
+      </footer>
     </main>
 
-    <!-- PINNED 3D NOKIA 3310 SNAKE CONSOLE -->
+    <!-- PINNED PHYSICAL NOKIA 3310 3D SNAKE HANDHELD -->
     <aside class="console-stage" id="snakeConsolePanel" aria-label="Console Nokia 3310 Snake 3D">
       <div class="nokia-shell">
         <div class="nokia-top">
           <div class="nokia-brand">
             <span class="nokia-speaker" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-            <span class="nokia-model" data-i18n="game.model">NOKIA 3310 // 3D MATRIX</span>
+            <span class="nokia-model" data-i18n="game.model">NOKIA 3310 // 3D</span>
           </div>
           <div class="nokia-top-btns">
             <button type="button" class="nokia-chip-btn" id="btnCamera" title="Alternar câmera 3D">3D ISO</button>
@@ -271,44 +235,46 @@
           </div>
         </div>
 
-        <div class="lcd-bezel">
-          <div class="lcd-hud">
-            <div>
-              <span class="lcd-stat__k" data-i18n="game.score">PONTOS</span>
-              <span class="lcd-stat__v" id="hudScore">0000</span>
+        <div class="nokia-silver-trim">
+          <div class="lcd-bezel">
+            <div class="lcd-hud">
+              <div>
+                <span class="lcd-stat__k" data-i18n="game.score">PONTOS</span>
+                <span class="lcd-stat__v" id="hudScore">0000</span>
+              </div>
+              <div>
+                <span class="lcd-stat__k" data-i18n="game.best">RECORDE</span>
+                <span class="lcd-stat__v" id="hudBest">0000</span>
+              </div>
+              <div>
+                <span class="lcd-stat__k" data-i18n="game.stage">FASE</span>
+                <span class="lcd-stat__v" id="hudStage">1/5</span>
+              </div>
+              <div>
+                <span class="lcd-stat__k" data-i18n="game.goal">META</span>
+                <span class="lcd-stat__v" id="hudGoal">0/5</span>
+              </div>
             </div>
-            <div>
-              <span class="lcd-stat__k" data-i18n="game.best">RECORDE</span>
-              <span class="lcd-stat__v" id="hudBest">0000</span>
+
+            <div class="lcd-stage-strip">
+              <span class="lcd-stage-name" id="hudStageName">Clássico Aberto</span>
+              <div class="stage-pills" id="stagePills" aria-label="Selecionar fase"></div>
             </div>
-            <div>
-              <span class="lcd-stat__k" data-i18n="game.stage">FASE</span>
-              <span class="lcd-stat__v" id="hudStage">1/5</span>
+
+            <div class="stage-progress" aria-hidden="true">
+              <div class="stage-progress__fill" id="stageProgressFill"></div>
             </div>
-            <div>
-              <span class="lcd-stat__k" data-i18n="game.goal">META</span>
-              <span class="lcd-stat__v" id="hudGoal">0/5</span>
-            </div>
-          </div>
 
-          <div class="lcd-stage-strip">
-            <span class="lcd-stage-name" id="hudStageName">Clássico Aberto</span>
-            <div class="stage-pills" id="stagePills" aria-label="Selecionar fase"></div>
-          </div>
+            <div class="snake-viewport" id="snakeViewport">
+              <canvas id="snakeCanvas" aria-label="Arena 3D do jogo da cobrinha Nokia"></canvas>
+              <span class="bonus-badge" id="bonusIndicator" hidden>★ BONUS +35</span>
+              <div class="lcd-fact-ticker" id="lcdFactTicker" aria-live="polite"></div>
 
-          <div class="stage-progress" aria-hidden="true">
-            <div class="stage-progress__fill" id="stageProgressFill"></div>
-          </div>
-
-          <div class="snake-viewport" id="snakeViewport">
-            <canvas id="snakeCanvas" aria-label="Arena 3D do jogo da cobrinha Nokia"></canvas>
-            <span class="bonus-badge" id="bonusIndicator" hidden>★ BONUS +35</span>
-            <div class="lcd-fact-ticker" id="lcdFactTicker" aria-live="polite"></div>
-
-            <div class="game-overlay" id="gameOverlay">
-              <h2 class="game-overlay__title" id="overlayTitle">SNAKE 3D RETRÔ</h2>
-              <p class="game-overlay__sub" id="overlaySub">5 fases estilo Nokia clássico • Use WASD, Setas ou o D-Pad</p>
-              <button type="button" class="game-overlay__btn" id="overlayActionBtn">INICIAR JOGO</button>
+              <div class="game-overlay" id="gameOverlay">
+                <h2 class="game-overlay__title" id="overlayTitle">SNAKE 3D RETRÔ</h2>
+                <p class="game-overlay__sub" id="overlaySub">5 fases estilo Nokia clássico • WASD, Setas ou D-Pad</p>
+                <button type="button" class="game-overlay__btn" id="overlayActionBtn">INICIAR JOGO</button>
+              </div>
             </div>
           </div>
         </div>
@@ -319,9 +285,9 @@
               <button type="button" class="nokia-softkey" id="btnPauseGame" data-i18n="game.pause">PAUSAR</button>
               <button type="button" class="nokia-softkey" id="btnRestartGame" data-i18n="game.restart">REINICIAR</button>
             </div>
-            <button type="button" class="btn-auto nokia-auto-btn" id="consoleAutoModeBtn">
+            <button type="button" class="nokia-auto-btn" id="consoleAutoModeBtn">
               <span class="pulse-dot" aria-hidden="true"></span>
-              <span class="btn-label" data-i18n="game.autoBtn">Modo Automático do Portfólio</span>
+              <span class="btn-label" data-i18n="game.autoBtn">Modo Automático</span>
             </button>
           </div>
 
@@ -334,15 +300,15 @@
           </div>
         </div>
 
-        <p class="controls-hint" data-i18n="game.controlsHint">Setas / WASD para mover • Espaço pausa • R reinicia</p>
+        <p class="controls-hint" data-i18n="game.controlsHint">Setas / WASD • Espaço pausa • R reinicia</p>
       </div>
     </aside>
   </div>
 
-  <!-- Floating Mobile Button to open 3D Snake Drawer -->
+  <!-- Mobile Drawer Button -->
   <button type="button" class="mobile-game-fab" id="mobileGameFab">
     <span aria-hidden="true">▣</span>
-    <span data-i18n="game.mobileOpen">Jogar Snake 3D</span>
+    <span data-i18n="game.mobileOpen">Snake 3D</span>
   </button>
 
   <script type="module" src="./assets/js/main.js"></script>

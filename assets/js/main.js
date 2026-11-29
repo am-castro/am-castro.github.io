@@ -1,4 +1,4 @@
-import { PROFILE, SKILL_CATEGORIES, PROJECTS, SERVICES } from './data.js';
+import { PROFILE, LANG_COLORS, STACK_GROUPS, PROJECTS, EXPERIENCE } from './data.js';
 import { I18n } from './i18n.js';
 import { RetroAudio } from './audio.js';
 import { NokiaSnake3D, STAGES } from './snake3d.js';
@@ -7,201 +7,142 @@ import { AutoModeController } from './automode.js';
 const i18n = new I18n();
 const audio = new RetroAudio();
 
-let activeSkillCat = 'frontend';
-let activeProjectFilter = 'all';
 let highlightedProjectId = null;
+let highlightedStackGroup = null;
 let snake = null;
 let autoMode = null;
 
-function createServiceIcon(type) {
-  const icons = {
-    globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
-    mobile: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18h3"/></svg>',
-    desktop: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>',
-    shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7.5 3v6c0 4.6-3.1 7.8-7.5 9-4.4-1.2-7.5-4.4-7.5-9V6L12 3z"/><path d="m9.2 12.2 2 2 3.8-4.2"/></svg>',
-  };
-  return icons[type] || icons.globe;
+function renderContributionGraph() {
+  const grid = document.getElementById('contribGrid');
+  if (!grid) return;
+  // Deterministic classic GitHub-style contribution mosaic (28 cols x 5 rows = 140 cells)
+  const cols = 28;
+  const rows = 5;
+  const cells = [];
+  for (let c = 0; c < cols; c++) {
+    for (let r = 0; r < rows; r++) {
+      const seed = (c * 17 + r * 31 + (c ^ r) * 7) % 19;
+      let level = 0;
+      if (seed > 15) level = 4;
+      else if (seed > 11) level = 3;
+      else if (seed > 7) level = 2;
+      else if (seed > 4) level = 1;
+      cells.push(`<span class="contrib-cell l${level}" data-idx="${c * rows + r}"></span>`);
+    }
+  }
+  grid.innerHTML = cells.join('');
 }
 
-function createProjectVisual(project) {
-  if (project.visual === 'image' && project.image) {
-    return `
-      <div class="project-visual project-visual--photo">
-        <img src="${project.image}" alt="${i18n.lang === 'en' ? project.titleEn : project.titlePt}" loading="lazy" />
-        <div class="project-visual__scrim"></div>
-      </div>
-    `;
-  }
-
-  if (project.visual === 'piano') {
-    return `
-      <div class="project-visual project-visual--art project-visual--piano" aria-hidden="true">
-        <div class="mini-piano">
-          <div class="mini-piano__whites">
-            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-          </div>
-          <div class="mini-piano__blacks">
-            <span class="b1"></span><span class="b2"></span>
-            <span class="b3"></span><span class="b4"></span><span class="b5"></span>
-          </div>
-        </div>
-        <span class="visual-tag">C4 — B5 • WEB AUDIO API</span>
-      </div>
-    `;
-  }
-
-  if (project.visual === 'sso') {
-    return `
-      <div class="project-visual project-visual--art project-visual--sso" aria-hidden="true">
-        <div class="sso-diagram">
-          <span class="sso-node">GLPI</span>
-          <span class="sso-wire"></span>
-          <span class="sso-node sso-node--core">OIDC</span>
-          <span class="sso-wire"></span>
-          <span class="sso-node">IdP</span>
-        </div>
-        <span class="visual-tag">OAUTH 2.0 • SINGLE SIGN-ON</span>
-      </div>
-    `;
-  }
-
-  if (project.visual === 'ldap') {
-    return `
-      <div class="project-visual project-visual--art project-visual--ldap" aria-hidden="true">
-        <div class="ldap-tree">
-          <div class="ldap-row"><code>dc=corp,dc=local</code><span class="ldap-ok">AUDIT OK</span></div>
-          <div class="ldap-row"><code>ou=engineering</code><span class="ldap-ok">RBAC</span></div>
-          <div class="ldap-row"><code>cn=marcos.castro</code><span class="ldap-ok">TLS</span></div>
-        </div>
-        <span class="visual-tag">ACTIVE DIRECTORY • ZERO-EXPOSURE</span>
-      </div>
-    `;
-  }
-
-  return `
-    <div class="project-visual project-visual--art project-visual--algo" aria-hidden="true">
-      <pre class="algo-snippet">int solve(int n) {
-  // O(n log n) • UECE CS
-  return dp[n];
-}</pre>
-      <span class="visual-tag">C99 • URI / BEECROWD</span>
-    </div>
-  `;
-}
-
-function renderSkills() {
-  const tabsEl = document.getElementById('skillTabs');
-  const gridEl = document.getElementById('skillsGrid');
-  if (!tabsEl || !gridEl) return;
-
-  tabsEl.innerHTML = SKILL_CATEGORIES.map((cat) => `
-    <button
-      type="button"
-      class="filter-pill ${cat.id === activeSkillCat ? 'is-active' : ''}"
-      data-skill-cat="${cat.id}"
-      aria-pressed="${cat.id === activeSkillCat}"
-    >
-      <span class="pill-dot" style="background:${cat.accent}"></span>
-      ${i18n.t(cat.labelKey)}
-    </button>
-  `).join('');
-
-  const current = SKILL_CATEGORIES.find((c) => c.id === activeSkillCat) || SKILL_CATEGORIES[0];
-  gridEl.innerHTML = current.items.map((item) => `
-    <article class="skill-card" style="--cat-accent:${current.accent}">
-      <div class="skill-card__top">
-        <h3 class="skill-card__name">${item.name}</h3>
-        <span class="skill-tier skill-tier--${item.tier}">${i18n.t(`skills.tier.${item.tier}`)}</span>
-      </div>
-      <p class="skill-card__note">${i18n.lang === 'en' ? item.noteEn : item.notePt}</p>
-    </article>
-  `).join('');
-
-  tabsEl.querySelectorAll('[data-skill-cat]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      activeSkillCat = btn.getAttribute('data-skill-cat');
-      renderSkills();
-    });
-  });
+function pulseContributionCell() {
+  const cells = document.querySelectorAll('#contribGrid .contrib-cell');
+  if (!cells.length) return;
+  const target = cells[Math.floor(Math.random() * cells.length)];
+  target.classList.remove('l0', 'l1', 'l2', 'l3');
+  target.classList.add('l4', 'is-pop');
+  setTimeout(() => target.classList.remove('is-pop'), 520);
 }
 
 function renderProjects() {
-  const filterEl = document.getElementById('projectFilters');
   const gridEl = document.getElementById('projectsGrid');
-  if (!filterEl || !gridEl) return;
+  if (!gridEl) return;
 
-  const filters = [
-    { id: 'all', key: 'projects.filter.all' },
-    { id: 'enterprise', key: 'projects.filter.enterprise' },
-    { id: 'opensource', key: 'projects.filter.opensource' },
-  ];
-
-  filterEl.innerHTML = filters.map((f) => `
-    <button
-      type="button"
-      class="filter-pill ${f.id === activeProjectFilter ? 'is-active' : ''}"
-      data-project-filter="${f.id}"
-      aria-pressed="${f.id === activeProjectFilter}"
-    >
-      ${i18n.t(f.key)}
-    </button>
-  `).join('');
-
-  const list = activeProjectFilter === 'all'
-    ? PROJECTS
-    : PROJECTS.filter((p) => p.category === activeProjectFilter);
-
-  gridEl.innerHTML = list.map((p) => {
+  gridEl.innerHTML = PROJECTS.map((p) => {
     const title = i18n.lang === 'en' ? p.titleEn : p.titlePt;
     const desc = i18n.lang === 'en' ? p.descEn : p.descPt;
-    const badge = i18n.lang === 'en' ? p.badgeEn : p.badgePt;
+    const vis = i18n.lang === 'en' ? p.visibilityEn : p.visibilityPt;
+    const bullets = i18n.lang === 'en' ? p.highlightsEn : p.highlightsPt;
+    const dotColor = LANG_COLORS[p.primaryLang] || '#0969da';
     const isSpot = highlightedProjectId === p.id;
+
     return `
-      <article class="project-card ${isSpot ? 'is-spotlight' : ''}" data-project-id="${p.id}">
-        ${createProjectVisual(p)}
-        <div class="project-card__body">
-          <div class="project-card__meta">
-            <span class="project-badge">${badge}</span>
-            <span class="project-year">${p.year}</span>
-          </div>
-          <h3 class="project-card__title">${title}</h3>
-          <p class="project-card__desc">${desc}</p>
-          <div class="project-card__tech">
-            ${p.tech.map((t) => `<span>${t}</span>`).join('')}
-          </div>
-          <div class="project-card__footer">
+      <article class="repo-card ${isSpot ? 'is-spotlight' : ''}" data-project-id="${p.id}">
+        <div class="repo-card__top">
+          <div class="repo-card__name-wrap">
+            <svg class="repo-icon" viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true">
+              <path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/>
+            </svg>
             ${p.repoUrl
-              ? `<a class="project-link" href="${p.repoUrl}" target="_blank" rel="noopener noreferrer">
-                  ${i18n.t('projects.viewRepo')}
-                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg>
-                 </a>`
-              : `<span class="project-private">${i18n.t('projects.privateTag')}</span>`
+              ? `<a class="repo-card__repo" href="${p.repoUrl}" target="_blank" rel="noopener noreferrer">${p.repoName}</a>`
+              : `<span class="repo-card__repo repo-card__repo--static">${p.repoName}</span>`
+            }
+          </div>
+          <span class="gh-pill">${vis}</span>
+        </div>
+
+        <h3 class="repo-card__title">${title}</h3>
+        <p class="repo-card__desc">${desc}</p>
+
+        <ul class="repo-card__bullets">
+          ${bullets.map((b) => `<li>${b}</li>`).join('')}
+        </ul>
+
+        <div class="repo-card__footer">
+          <div class="repo-card__langs">
+            <span class="lang-item">
+              <i class="lang-dot" style="background:${dotColor}"></i>
+              ${p.primaryLang}
+            </span>
+            ${p.tech.filter((t) => t !== p.primaryLang).slice(0, 4).map((t) => `<span class="tech-tag">${t}</span>`).join('')}
+          </div>
+
+          <div class="repo-card__meta-right">
+            <span class="repo-year">${p.year}</span>
+            ${p.repoUrl
+              ? `<a class="repo-action" href="${p.repoUrl}" target="_blank" rel="noopener noreferrer">${i18n.t('projects.viewCode')} ↗</a>`
+              : ''
             }
           </div>
         </div>
       </article>
     `;
   }).join('');
-
-  filterEl.querySelectorAll('[data-project-filter]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      activeProjectFilter = btn.getAttribute('data-project-filter');
-      renderProjects();
-    });
-  });
 }
 
-function renderServices() {
-  const gridEl = document.getElementById('servicesGrid');
-  if (!gridEl) return;
-  gridEl.innerHTML = SERVICES.map((s) => `
-    <article class="service-card">
-      <div class="service-card__head">
-        <div class="service-icon">${createServiceIcon(s.icon)}</div>
-        <span class="service-tag">${i18n.lang === 'en' ? s.tagEn : s.tagPt}</span>
+function renderStack() {
+  const container = document.getElementById('stackMatrix');
+  if (!container) return;
+
+  container.innerHTML = STACK_GROUPS.map((group) => {
+    const isSpot = highlightedStackGroup === group.id;
+    return `
+      <div class="stack-group ${isSpot ? 'is-spotlight' : ''}" data-stack-group="${group.id}">
+        <div class="stack-group__head">
+          <h3 class="stack-group__title">${i18n.t(group.titleKey)}</h3>
+          <span class="stack-group__count">${group.items.length}</span>
+        </div>
+        <div class="stack-pills">
+          ${group.items.map((tech) => {
+            const color = LANG_COLORS[tech] || '#57606a';
+            return `
+              <span class="stack-pill">
+                <i class="lang-dot" style="background:${color}"></i>
+                ${tech}
+              </span>
+            `;
+          }).join('')}
+        </div>
       </div>
-      <h3 class="service-card__title">${i18n.lang === 'en' ? s.titleEn : s.titlePt}</h3>
-      <p class="service-card__desc">${i18n.lang === 'en' ? s.descEn : s.descPt}</p>
+    `;
+  }).join('');
+}
+
+function renderExperience() {
+  const listEl = document.getElementById('experienceList');
+  if (!listEl) return;
+
+  listEl.innerHTML = EXPERIENCE.map((item) => `
+    <article class="timeline-item">
+      <div class="timeline-node" aria-hidden="true"></div>
+      <div class="timeline-body">
+        <div class="timeline-head">
+          <div>
+            <h3 class="timeline-role">${i18n.lang === 'en' ? item.roleEn : item.rolePt}</h3>
+            <div class="timeline-org">${item.org} · ${item.location}</div>
+          </div>
+          <span class="gh-pill">${i18n.lang === 'en' ? item.periodEn : item.periodPt}</span>
+        </div>
+        <p class="timeline-summary">${i18n.lang === 'en' ? item.summaryEn : item.summaryPt}</p>
+      </div>
     </article>
   `).join('');
 }
@@ -260,9 +201,7 @@ function updateGameUI(snap) {
     progressBar.style.width = `${pct}%`;
   }
 
-  if (bonusIndicator) {
-    bonusIndicator.hidden = !snap.hasBonus;
-  }
+  if (bonusIndicator) bonusIndicator.hidden = !snap.hasBonus;
 
   if (camBtn) {
     const camKey = snap.cameraMode === 'iso'
@@ -309,13 +248,14 @@ function updateGameUI(snap) {
 let factTimeout = null;
 function showFactTicker(fact) {
   const el = document.getElementById('lcdFactTicker');
+  pulseContributionCell();
   if (!el) return;
   el.textContent = `${fact.bonus ? '★ BONUS! ' : '+ '}${fact.text}`;
   el.classList.add('is-visible');
   if (factTimeout) clearTimeout(factTimeout);
   factTimeout = setTimeout(() => {
     el.classList.remove('is-visible');
-  }, 2600);
+  }, 2500);
 }
 
 function updateAutoModeUI(snap) {
@@ -345,8 +285,8 @@ function updateAutoModeUI(snap) {
   if (heroBtn) {
     heroBtn.classList.toggle('is-active', snap.active);
     heroBtn.querySelector('.btn-label').textContent = snap.active
-      ? i18n.t('hero.cta.auto.active')
-      : i18n.t('hero.cta.auto');
+      ? i18n.t('profile.cta.auto.active')
+      : i18n.t('profile.cta.auto');
   }
   if (consoleBtn) {
     consoleBtn.classList.toggle('is-active', snap.active);
@@ -357,7 +297,6 @@ function updateAutoModeUI(snap) {
 }
 
 function bindControls() {
-  // Language switcher
   document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
     btn.addEventListener('click', () => {
       i18n.setLang(btn.getAttribute('data-lang-btn'));
@@ -365,7 +304,6 @@ function bindControls() {
     });
   });
 
-  // Auto mode buttons
   const toggleAuto = () => {
     audio.playClick();
     autoMode.toggle();
@@ -380,17 +318,13 @@ function bindControls() {
   document.getElementById('autoSpeedBtn')?.addEventListener('click', () => autoMode.cycleSpeed());
   document.getElementById('autoStopBtn')?.addEventListener('click', () => autoMode.stop());
 
-  // Game buttons
   document.getElementById('overlayActionBtn')?.addEventListener('click', () => snake.start());
   document.getElementById('btnPauseGame')?.addEventListener('click', () => snake.togglePause());
   document.getElementById('btnRestartGame')?.addEventListener('click', () => snake.restart(0));
   document.getElementById('btnCamera')?.addEventListener('click', () => snake.cycleCamera());
   document.getElementById('dpadOkBtn')?.addEventListener('click', () => {
-    if (snake.state === 'playing' || snake.state === 'paused') {
-      snake.togglePause();
-    } else {
-      snake.start();
-    }
+    if (snake.state === 'playing' || snake.state === 'paused') snake.togglePause();
+    else snake.start();
   });
 
   const soundBtn = document.getElementById('btnSound');
@@ -405,20 +339,17 @@ function bindControls() {
     syncSoundBtn();
   });
 
-  // Tactile Nokia D-Pad buttons
   document.querySelectorAll('[data-dir]').forEach((btn) => {
-    const handler = (e) => {
+    btn.addEventListener('pointerdown', (e) => {
       e.preventDefault();
       const dir = btn.getAttribute('data-dir');
       if (dir === 'up') snake.queueDirection(0, -1);
       else if (dir === 'down') snake.queueDirection(0, 1);
       else if (dir === 'left') snake.queueDirection(-1, 0);
       else if (dir === 'right') snake.queueDirection(1, 0);
-    };
-    btn.addEventListener('pointerdown', handler);
+    });
   });
 
-  // Touch swipe on 3D LCD canvas
   const viewport = document.getElementById('snakeViewport');
   if (viewport) {
     let sx = 0;
@@ -433,19 +364,14 @@ function bindControls() {
       const dx = e.changedTouches[0].clientX - sx;
       const dy = e.changedTouches[0].clientY - sy;
       if (Math.hypot(dx, dy) < 22) return;
-      if (Math.abs(dx) > Math.abs(dy)) {
-        snake.queueDirection(dx > 0 ? 1 : -1, 0);
-      } else {
-        snake.queueDirection(0, dy > 0 ? 1 : -1);
-      }
+      if (Math.abs(dx) > Math.abs(dy)) snake.queueDirection(dx > 0 ? 1 : -1, 0);
+      else snake.queueDirection(0, dy > 0 ? 1 : -1);
     }, { passive: true });
   }
 
-  // Keyboard controls (ignore when typing in inputs/textarea)
   window.addEventListener('keydown', (e) => {
     const tag = document.activeElement?.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-
     const k = e.key;
     if (k === 'ArrowUp' || k === 'w' || k === 'W') {
       e.preventDefault();
@@ -465,15 +391,13 @@ function bindControls() {
         snake.togglePause();
       }
     } else if (k === 'Enter') {
-      if (snake.state !== 'playing') {
-        snake.start();
-      }
+      if (snake.state !== 'playing') snake.start();
     } else if (k === 'r' || k === 'R') {
       snake.restart(0);
     }
   });
 
-  // Mobile console drawer toggle
+  // Mobile console drawer
   const consolePanel = document.getElementById('snakeConsolePanel');
   const openBtn = document.getElementById('mobileGameFab');
   const closeBtn = document.getElementById('mobileCloseConsole');
@@ -487,41 +411,46 @@ function bindControls() {
     document.body.classList.remove('is-console-open');
   });
 
-  // Copy email button
-  const copyBtn = document.getElementById('copyEmailBtn');
-  copyBtn?.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(PROFILE.email);
-    } catch {
-      const ta = document.createElement('textarea');
-      ta.value = PROFILE.email;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      ta.remove();
-    }
-    const label = copyBtn.querySelector('span');
-    if (label) {
-      label.textContent = i18n.t('contact.copied');
-      setTimeout(() => {
-        label.textContent = i18n.t('contact.copy');
-      }, 2000);
-    }
+  // Copy email buttons (profile header & footer)
+  document.querySelectorAll('[data-copy-email]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(PROFILE.email);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = PROFILE.email;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      const label = btn.querySelector('.copy-label');
+      if (label) {
+        label.textContent = i18n.t('profile.cta.copied');
+        setTimeout(() => {
+          label.textContent = i18n.t('profile.cta.copy');
+        }, 1800);
+      }
+    });
   });
 
-  // Quick mailto form
-  const form = document.getElementById('quickMailForm');
-  form?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = document.getElementById('contactName')?.value.trim() || '';
-    const subject = document.getElementById('contactSubject')?.value.trim() || 'Contato via Portfólio';
-    const message = document.getElementById('contactMessage')?.value.trim() || '';
-    const body = `${message}\n\n— ${name}`;
-    const href = `mailto:${PROFILE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    window.location.href = href;
-  });
+  // Active nav tab underline on scroll
+  const navLinks = document.querySelectorAll('.gh-tab[href^="#"]');
+  const sections = ['overview', 'projects', 'stack', 'experience']
+    .map((id) => document.getElementById(id))
+    .filter(Boolean);
 
-  // Resize observer for 3D canvas
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY + 140;
+    let activeId = 'overview';
+    for (const sec of sections) {
+      if (sec.offsetTop <= y) activeId = sec.id;
+    }
+    navLinks.forEach((a) => {
+      a.classList.toggle('is-active', a.getAttribute('href') === `#${activeId}`);
+    });
+  }, { passive: true });
+
   window.addEventListener('resize', () => snake?.resize());
   const vp = document.getElementById('snakeViewport');
   if (vp && 'ResizeObserver' in window) {
@@ -550,33 +479,30 @@ function bootstrap() {
 
   autoMode = new AutoModeController({
     i18n,
-    onSkillCategory: (catId) => {
-      activeSkillCat = catId;
-      renderSkills();
-    },
     onProjectHighlight: (projectId) => {
-      if (projectId && activeProjectFilter !== 'all') {
-        activeProjectFilter = 'all';
-      }
       highlightedProjectId = projectId;
       renderProjects();
+    },
+    onStackHighlight: (groupId) => {
+      highlightedStackGroup = groupId;
+      renderStack();
     },
     onStateChange: updateAutoModeUI,
   });
 
   i18n.onChange(() => {
-    renderSkills();
     renderProjects();
-    renderServices();
+    renderStack();
+    renderExperience();
     updateGameUI(snake.getSnapshot());
     updateAutoModeUI(autoMode.getSnapshot());
   });
 
+  renderContributionGraph();
   i18n.setLang(i18n.lang);
   updateLangButtons();
   bindControls();
 
-  // Expose debug handle for automated verification
   window.__PORTFOLIO__ = { snake, autoMode, i18n };
 }
 
