@@ -1,4 +1,4 @@
-// Bilingual PT-BR / EN dictionary — concise, direct, human developer copy
+// Trilingual PT-BR / EN / DE dictionary — concise, direct, human developer copy
 
 export const TRANSLATIONS = {
   pt: {
@@ -86,7 +86,7 @@ export const TRANSLATIONS = {
     'auto.step.project4': 'Projeto: KeyPiano Web Audio',
     'auto.step.stack.languages': 'Stack: Linguagens',
     'auto.step.stack.frontend': 'Stack: Frontend, Mobile & Desktop',
-    'auto.step.stack.backend': 'Stack: Backend, Segurança & Dados',
+    'auto.step.stack.backend': 'Stack: Bancos de Dados & Infra',
     'auto.step.experience': 'Experiência & Formação',
   },
 
@@ -175,19 +175,110 @@ export const TRANSLATIONS = {
     'auto.step.project4': 'Project: KeyPiano Web Audio',
     'auto.step.stack.languages': 'Stack: Languages',
     'auto.step.stack.frontend': 'Stack: Frontend, Mobile & Desktop',
-    'auto.step.stack.backend': 'Stack: Backend, Security & Data',
+    'auto.step.stack.backend': 'Stack: Databases & Infra',
     'auto.step.experience': 'Experience & Education',
   },
+
+  de: {
+    'meta.title': 'am-castro / Marcos Queiroz — Senior Fullstack-Entwickler',
+    'nav.overview': 'Übersicht',
+    'nav.projects': 'Projekte',
+    'nav.stack': 'Stack',
+    'nav.experience': 'Werdegang',
+    'nav.automode': 'Automatik-Modus',
+    'nav.automode.stop': 'Automatik stoppen',
+
+    'profile.role': 'Senior Fullstack-Entwickler',
+    'profile.bio': 'Senior-Entwickler bei <strong>F13 Tecnologia</strong> und Informatikstudent an der <strong>UECE</strong>. Durchgehende Produktionserfahrung mit <strong>Angular (v9 bis v22)</strong>, <strong>Java / Spring Boot</strong>, <strong>Flutter</strong>, <strong>Go, Python, C, PHP, Shell</strong> sowie zahlreichen SQL- &amp; NoSQL-Datenbanken.',
+    'profile.cta.auto': 'Automatik-Modus',
+    'profile.cta.auto.active': 'Tour läuft',
+    'profile.cta.copy': 'E-Mail kopieren',
+    'profile.cta.copied': 'Kopiert!',
+    'profile.game.note': '<strong>Interaktiver Modus:</strong> Aktiviere den <em>Automatik-Modus</em>, damit das Portfolio meine Projekte und meinen Stack automatisch zeigt, während du nebenan <strong>Nokia Snake 3D</strong> spielst.',
+
+    'contrib.title': 'Aktivität & Technische Breite',
+    'contrib.legend.less': 'Weniger',
+    'contrib.legend.more': 'Mehr',
+
+    'projects.title': 'Ausgewählte Projekte',
+    'projects.subtitle': 'Wichtige Produktivsysteme und Open-Source-Repositories nach technischem Impact sortiert.',
+    'projects.viewCode': 'Repository ansehen',
+    'projects.privateCode': 'Privates / Unternehmens-Repo',
+
+    'stack.title': 'Tech-Stack & Sprachen',
+    'stack.subtitle': 'Technologien aus Produktivbetrieb, Automatisierung, IT-Sicherheit und plattformübergreifenden Apps.',
+    'stack.group.languages': 'Programmiersprachen',
+    'stack.group.frontend': 'Frontend, Mobile & Desktop',
+    'stack.group.backend': 'Backend & Sicherheit',
+    'stack.group.databases': 'Datenbanken (SQL & NoSQL)',
+    'stack.group.infra': 'Infrastruktur, DevOps & KI',
+
+    'exp.title': 'Berufserfahrung & Studium',
+    'exp.subtitle': 'Beruflicher Werdegang und akademische Basis in der Informatik.',
+
+    'contact.title': 'Direkter Kontakt',
+    'contact.desc': 'Offen für anspruchsvolle Senior-Positionen, Softwarearchitektur und technischen Austausch.',
+    'footer.credit': 'am-castro.github.io • Antonio Marcos Queiroz • Fortaleza, Brasilien',
+
+    'game.model': 'NOKIA 3310 // 3D',
+    'game.score': 'PUNKTE',
+    'game.best': 'REKORD',
+    'game.stage': 'LEVEL',
+    'game.goal': 'ZIEL',
+    'game.start': 'SPIEL STARTEN',
+    'game.resume': 'WEITER',
+    'game.pause': 'PAUSE',
+    'game.restart': 'NEUSTART',
+    'game.nextStage': 'NÄCHSTES LEVEL',
+    'game.playAgain': 'NOCHMAL SPIELEN',
+    'game.ready.title': 'RETRO 3D SNAKE',
+    'game.ready.sub': '5 klassische Nokia-Level • WASD, Pfeiltasten oder D-Pad',
+    'game.paused.title': 'PAUSIERT',
+    'game.paused.sub': 'Leertaste oder Weiter zum Fortfahren',
+    'game.stageClear.title': 'LEVEL GESCHAFFT!',
+    'game.stageClear.sub': 'Nächstes Retro-Labyrinth wird geladen...',
+    'game.victory.title': 'ALLE 5 LEVEL GESCHAFFT!',
+    'game.victory.sub': 'Weiter im Endlos-Turbo-Modus.',
+    'game.gameover.title': 'GAME OVER',
+    'game.gameover.sub': 'Enter oder Neustart für einen neuen Versuch',
+    'game.cam.iso': '3D ISO',
+    'game.cam.dyn': '3D CAM',
+    'game.cam.top': '2D TOP',
+    'game.autoBtn': 'Automatik-Modus',
+    'game.autoBtn.on': 'Auto-Tour: AN',
+    'game.mobileOpen': 'Snake 3D',
+    'game.mobileClose': 'Schließen',
+    'game.controlsHint': 'Pfeiltasten / WASD • Leertaste Pause • R Neustart',
+    'game.stage1': 'Klassisch Offen',
+    'game.stage2': 'Geschlossene Arena',
+    'game.stage3': 'Nokia II Tunnel',
+    'game.stage4': 'Senior-Labyrinth',
+    'game.stage5': 'F13-Kern',
+    'game.stageEndless': 'Endlos-Turbo',
+
+    'auto.bar.label': 'AUTOMATIK-MODUS',
+    'auto.step.overview': 'Profil & Übersicht',
+    'auto.step.project1': 'Projekt: Bestand & Aufträge',
+    'auto.step.project2': 'Projekt: GLPI SSO (OAuth 2.0)',
+    'auto.step.project3': 'Projekt: LDAP Manager',
+    'auto.step.project4': 'Projekt: KeyPiano Web Audio',
+    'auto.step.stack.languages': 'Stack: Programmiersprachen',
+    'auto.step.stack.frontend': 'Stack: Frontend, Mobile & Desktop',
+    'auto.step.stack.backend': 'Stack: Datenbanken & Infra',
+    'auto.step.experience': 'Berufserfahrung & Studium',
+  },
 };
+
+const VALID_LANGS = ['pt', 'en', 'de'];
 
 export class I18n {
   constructor() {
     const params = new URLSearchParams(window.location.search);
     const paramLang = params.get('lang');
     const saved = localStorage.getItem('am_portfolio_lang');
-    this.lang = (paramLang === 'en' || paramLang === 'pt')
+    this.lang = VALID_LANGS.includes(paramLang)
       ? paramLang
-      : (saved === 'en' || saved === 'pt' ? saved : 'pt');
+      : (VALID_LANGS.includes(saved) ? saved : 'pt');
     this.listeners = new Set();
   }
 
@@ -196,10 +287,10 @@ export class I18n {
   }
 
   setLang(lang) {
-    if (lang !== 'pt' && lang !== 'en') return;
+    if (!VALID_LANGS.includes(lang)) return;
     this.lang = lang;
     localStorage.setItem('am_portfolio_lang', lang);
-    document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+    document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang;
     document.title = this.t('meta.title');
     this.applyDom();
     this.listeners.forEach((fn) => fn(lang));

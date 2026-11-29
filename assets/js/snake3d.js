@@ -690,7 +690,7 @@ export class NokiaSnake3D {
     const fact = SNAKE_TECH_FACTS[this.factIndex % SNAKE_TECH_FACTS.length];
     this.factIndex += 1;
     this.onFact({
-      text: this.i18n.lang === 'en' ? fact.en : fact.pt,
+      text: fact[this.i18n.lang] || fact.pt,
       bonus: isBonus,
     });
   }

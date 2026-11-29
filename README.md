@@ -11,7 +11,7 @@ Portfólio pessoal de **Antonio Marcos Castro de Queiroz Silva** (`@am-castro`),
   - Ticker retrô no LCD exibindo fatos e tecnologias do perfil a cada pontuação.
 - **Modo Automático (Auto Tour):**
   - Apresenta automaticamente todas as seções do portfólio (Hero, Sobre, categorias de Skills, destaque de Projetos, Serviços e Contato) com barra de controle flutuante (Pausar/Retomar, Anterior/Próximo, velocidade `1x`/`1.5x`) enquanto o visitante joga Snake 3D sem interrupção.
-- **Bilíngue (PT-BR / EN):** alternância instantânea com persistência em `localStorage` e redirecionamento compatível em `/en/`.
+- **Trilíngue (PT-BR / EN / DE):** alternância instantânea com persistência em `localStorage` e redirecionamento compatível em `/en/` e `/de/`.
 - **Zero Build Step (GitHub Pages Ready):** HTML5 semântico, CSS3 moderno, ES Modules e Three.js empacotado localmente em `assets/vendor/three.module.min.js`.
 
 ## Estrutura
@@ -44,5 +44,5 @@ Acesse `http://localhost:8000`.
 ## Contato
 
 - **Email:** antoniomarcos.job@gmail.com
-- **LinkedIn:** [linkedin.com/in/angular-engineer](https://www.linkedin.com/in/angular-engineer/)
+- **LinkedIn:** [linkedin.com/in/antoniosoft](https://www.linkedin.com/in/antoniosoft/)
 - **GitHub:** [github.com/am-castro](https://github.com/am-castro)

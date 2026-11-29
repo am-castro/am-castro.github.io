@@ -47,10 +47,11 @@ function renderProjects() {
   if (!gridEl) return;
 
   gridEl.innerHTML = PROJECTS.map((p) => {
-    const title = i18n.lang === 'en' ? p.titleEn : p.titlePt;
-    const desc = i18n.lang === 'en' ? p.descEn : p.descPt;
-    const vis = i18n.lang === 'en' ? p.visibilityEn : p.visibilityPt;
-    const bullets = i18n.lang === 'en' ? p.highlightsEn : p.highlightsPt;
+    const lang = i18n.lang;
+    const title = p.title[lang] || p.title.pt;
+    const desc = p.desc[lang] || p.desc.pt;
+    const vis = p.visibility[lang] || p.visibility.pt;
+    const bullets = p.highlights[lang] || p.highlights.pt;
     const dotColor = LANG_COLORS[p.primaryLang] || '#0969da';
     const isSpot = highlightedProjectId === p.id;
 
@@ -129,6 +130,7 @@ function renderStack() {
 function renderExperience() {
   const listEl = document.getElementById('experienceList');
   if (!listEl) return;
+  const lang = i18n.lang;
 
   listEl.innerHTML = EXPERIENCE.map((item) => `
     <article class="timeline-item">
@@ -136,12 +138,12 @@ function renderExperience() {
       <div class="timeline-body">
         <div class="timeline-head">
           <div>
-            <h3 class="timeline-role">${i18n.lang === 'en' ? item.roleEn : item.rolePt}</h3>
+            <h3 class="timeline-role">${item.role[lang] || item.role.pt}</h3>
             <div class="timeline-org">${item.org} · ${item.location}</div>
           </div>
-          <span class="gh-pill">${i18n.lang === 'en' ? item.periodEn : item.periodPt}</span>
+          <span class="gh-pill">${item.period[lang] || item.period.pt}</span>
         </div>
-        <p class="timeline-summary">${i18n.lang === 'en' ? item.summaryEn : item.summaryPt}</p>
+        <p class="timeline-summary">${item.summary[lang] || item.summary.pt}</p>
       </div>
     </article>
   `).join('');
