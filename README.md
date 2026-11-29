@@ -1,46 +1,48 @@
-# Meu Portfólio
+# Marcos Queiroz — Portfólio Interativo & Nokia Snake 3D
 
-Este é o meu portfólio pessoal, onde eu destaco os projetos nos quais tenho trabalhado e as habilidades que possuo. 
+Portfólio pessoal de **Antonio Marcos Castro de Queiroz Silva** (`@am-castro`), Desenvolvedor Fullstack Sênior na **F13 Tecnologia** e graduando em **Ciência da Computação na UECE** (Fortaleza, CE).
 
-## Sobre mim
+## Destaques
 
-Sou um desenvolvedor apaixonado por tecnologia, com experiência em diversas áreas, incluindo desenvolvimento web, ciência de dados e inteligência artificial. Estou sempre buscando aprender novas tecnologias e aprimorar minhas habilidades.
+- **Nokia 3310 Snake 3D fixo na tela (Three.js + WebGL):**
+  - Arena voxel 3D retrô no clássico LCD verde Nokia com 5 fases progressivas (**Clássico Aberto**, **Arena Murada**, **Túnel Nokia II**, **Labirinto Sênior**, **Núcleo F13**) + **Turbo Infinito**.
+  - 3 modos de câmera (`3D ISO`, `3D CAM`, `2D TOP`), maçã bônus temporizada, partículas 3D, recorde salvo em `localStorage`, D-Pad tátil, suporte a toque/swipe e fallback automático 2D isométrico.
+  - Efeitos sonoros 8-bit sintetizados em tempo real via **Web Audio API**.
+  - Ticker retrô no LCD exibindo fatos e tecnologias do perfil a cada pontuação.
+- **Modo Automático (Auto Tour):**
+  - Apresenta automaticamente todas as seções do portfólio (Hero, Sobre, categorias de Skills, destaque de Projetos, Serviços e Contato) com barra de controle flutuante (Pausar/Retomar, Anterior/Próximo, velocidade `1x`/`1.5x`) enquanto o visitante joga Snake 3D sem interrupção.
+- **Bilíngue (PT-BR / EN):** alternância instantânea com persistência em `localStorage` e redirecionamento compatível em `/en/`.
+- **Zero Build Step (GitHub Pages Ready):** HTML5 semântico, CSS3 moderno, ES Modules e Three.js empacotado localmente em `assets/vendor/three.module.min.js`.
 
-## Projetos
+## Estrutura
 
-Aqui estão alguns dos projetos que desenvolvi:
+```text
+.
+├── index.html
+├── en/index.html
+└── assets/
+    ├── css/portfolio.css
+    ├── images/
+    ├── js/
+    │   ├── audio.js
+    │   ├── automode.js
+    │   ├── data.js
+    │   ├── i18n.js
+    │   ├── main.js
+    │   └── snake3d.js
+    └── vendor/three.module.min.js
+```
 
-### Projeto 1: Sistema de controle de estoque
+## Executar localmente
 
-Um sistema para controle de estoque, gerenciamento de ordens de serviço, emissão de notas fiscais entre outros.
+```bash
+python3 -m http.server 8000
+```
 
-[Link para o portfólio](https://am-castro.github.io/#solucoes)
-
-### Projeto 2: LEADs em páginas web
-
-Um projeto de análise de cliques mostrando onde, como e quando. Excelente para gerar leads, onde o projeto está com mais popularidade e em qual horário é mais acessado.
-
-[Link para o portfólio](https://am-castro.github.io/#solucoes)
-
-<!-- ### Projeto 3: LDAP Manager
-
-Um sistema para gerenciar atividades no LDAP sem a necessidade de acesso administrativo. Segurança e Auditoria é o principal foco.
-
-[Link para o portfólio](https://am-castro.github.io/#solucoes) -->
-
-## Habilidades
-
-- JavaScript
-- Typescript (Angular, Node, NodeJs)
-<!-- - Python (Django, Flask) -->
-- HTML5, CSS3, SASS
-- SQL, MongoDB, PostgreSQL
-- Git
+Acesse `http://localhost:8000`.
 
 ## Contato
 
-- Email: antoniomarcos.job@gmail.com
-- LinkedIn: [Ir para](https://www.linkedin.com/in/antoniomarcosc/)
-- Website: [Ir para](https://am-castro.github.io)
-
-Sinta-se à vontade para entrar em contato comigo para colaborações, oportunidades de trabalho ou apenas para bater um papo sobre tecnologia!
+- **Email:** antoniomarcos.job@gmail.com
+- **LinkedIn:** [linkedin.com/in/angular-engineer](https://www.linkedin.com/in/angular-engineer/)
+- **GitHub:** [github.com/am-castro](https://github.com/am-castro)

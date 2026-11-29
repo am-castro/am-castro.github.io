@@ -1,288 +1,350 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Marcos Queiroz</title>
-    <link rel="stylesheet" href="./assets/css/style.css"/>
-    <link rel="stylesheet" href="./assets/css/cf.style.css"/>
-    <link rel="stylesheet" href="./assets/css/cf.basics.css"/>
-    <link rel="stylesheet" href="./assets/css/cf.animations.css"/>
-    <link rel="stylesheet" href="./assets/css/cf.typography.css"/>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marcos Queiroz — Desenvolvedor Fullstack Sênior | Portfólio & Snake 3D</title>
+  <meta name="description" content="Portfólio interativo de Antonio Marcos Queiroz (@am-castro) — Desenvolvedor Fullstack Sênior (Angular, Java, Spring Boot, Flutter, Figma) com jogo Nokia Snake 3D retrô e Modo Automático." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/portfolio.css" />
 </head>
 <body>
-    <header>
-        <div class="cf-toolbar w-full" id="toolbar">
-            <div>
-                <!-- <span href="index.html" class="logo"><span class="logo-color">Coffee { </span>code<span class="logo-color"> }</span></span> -->
-                <span class="logo-color logo">Marcos Queiroz</span>
-            </div>
-            <div class="cf-toolbar__item">
-                <a class="cf-raised-button" href="#inicio">Início</a>
-                <a class="cf-raised-button" href="#solucoes">Soluções</a>
-                <a class="cf-raised-button" href="#servicos">Serviços</a>
-                <a class="cf-raised-button" href="#tecnologias">Tecnologias</a>
-                <a class="cf-raised-button" href="#sobre">Sobre</a>
-                <a class="cf-raised-button" href="#contato">Contato</a>
-                <div class="lang gap-2 flex">
-                    <img src="./assets/images/bandeiras/brasil.png" height="20">
-                    <img src="./assets/images/bandeiras/eua.png" height="20" onclick="translate()">
-                </div>
-            </div>
-            <a class="cf-raised-button showOnMobile" onclick="menu()">Menu</a>
-            <div id="menuMobile" class="cf-toolbar__mobile hideRightToLeft">
-                <div onclick="menu()" class="cf-raised-button close">
-                    <a>X</a>
-                </div>
-                <div onclick="menu()" class="cf-raised-button">
-                    <a href="#inicio">Início</a>
-                </div>
-                <div onclick="menu()" class="cf-raised-button">
-                    <a href="#solucoes">Soluções</a>
-                </div>
-                <div onclick="menu()" class="cf-raised-button">
-                    <a href="#servicos">Serviços</a>
-                </div>
-                <div onclick="menu()" class="cf-raised-button">
-                    <a href="#tecnologias">Tecnologias</a>
-                </div>
-                <div onclick="menu()" class="cf-raised-button">
-                    <a href="#sobre">Sobre</a>
-                </div>
-                <div onclick="menu()" class="cf-raised-button">
-                    <a href="#contato">Contato</a>
-                </div>
-            </div>
-        </div>
-    </header>
-    <main class="w-full">
-        <div class="cf-container w-full flex flex-nowrap justify-between" id="inicio">
-            <div class="textPrincipal w-full showLeftToRight">
-                <h1>Vamos trabalhar juntos?</h1>
-                <h5>Utilizamos tecnologias avançadas e seguras!</h5>
-                <!-- <p>Security, velocity, support!</p> -->
-            </div>
-            <div class="w-6/12 relative">
-                <img src="./assets/images/asset2.png" alt="Antonio Marcos" class="asset-green"/>
-                <img src="./assets/images/rounded-shape.svg" alt="Antonio Marcos" class="iconPrincipal cf-rotate rotate-shape"/>
-                <img src="./assets/images/notebook.png" class="showRightToLeft floatInfinite iconPrincipal" alt="Antonio Marcos"/>
-            </div>
-        </div>
-        <div class="cf-container flex-wrap" id="solucoes">
-            <h4 class="showLeftToRight">
-                Soluções
-            </h4>
-            <div class="cf-card-list justify-start showRightToLeft">
-                <div class="cf-card w-32% mr-2%">
-                    <div class="cf-card__image">
-                        <img src="./assets/images/map-vetor.jpg" alt="Mapa mundi"/>
-                    </div>
-                    <div class="cf-card__content">
-                        <div class="cf-card__header">
-                            <h5>Leads de Landing Pages</h5>
-                        </div>
-                        <div class="cf-card__body">
-                            <p>Entenda quem está visitando sua página: onde, como e quando!</p>
-                        </div>
-                    </div>
-                </div>
-                <!-- <div class="cf-card w-32%">
-                    <div class="cf-card__image">
-                        <img src="./assets/images/mobile-development.jpg" alt="Desenvolvimento mobile"/>
-                    </div>
-                    <div class="cf-card__content">
-                        <div class="cf-card__header">
-                            <h5>LDAP Manager</h5>
-                        </div>
-                        <div class="cf-card__body">
-                            <p>Proteja e monitore seu Active Directory com segurança.</p>
-                        </div>
-                    </div>
-                </div> -->
-                <div class="cf-card w-32%">
-                    <div class="cf-card__image">
-                        <img src="./assets/images/controle-de-estoque.jpg" alt="Pessoas estocando produtos"/>
-                    </div>
-                    <div class="cf-card__content">
-                        <div class="cf-card__header">
-                            <h5>Controle de estoque</h5>
-                        </div>
-                        <div class="cf-card__body">
-                            <p>Gerencie seu estoque, notas fiscais, solicitações de serviço e ordens de serviço em um único sistema</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="cf-container flex-wrap" id="servicos">
-            <h4 class="showLeftToRight">
-                Serviços
-            </h4>
-            <div class="cf-card-list between showRightToLeft">
-                <div class="cf-card w-32%">
-                    <div class="cf-card__image">
-                        <img src="./assets/images/web-development.jpg" alt="Desenvolvimento web"/>
-                    </div>
-                    <div class="cf-card__content">
-                        <div class="cf-card__header">
-                            <h5>Web Pro</h5>
-                        </div>
-                        <div class="cf-card__body">
-                            <p>Sites impactantes para seu sucesso online</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="cf-card w-32%">
-                    <div class="cf-card__image">
-                        <img src="./assets/images/mobile-development.jpg" alt="Desenvolvimento mobile"/>
-                    </div>
-                    <div class="cf-card__content">
-                        <div class="cf-card__header">
-                            <h5>App Boost</h5>
-                        </div>
-                        <div class="cf-card__body">
-                            <p>Aplicativos que elevam sua presença móvel</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="cf-card w-32%">
-                    <div class="cf-card__image">
-                        <img src="./assets/images/desktop-development.jpg" alt="Desenvolvimento web"/>
-                    </div>
-                    <div class="cf-card__content">
-                        <div class="cf-card__header">
-                            <h5>Desktop Master</h5>
-                        </div>
-                        <div class="cf-card__body">
-                            <p>Soluções robustas para sua estação de trabalho</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="cf-card w-32%">
-                    <div class="cf-card__image">
-                        <img src="./assets/images/consult.jpg" alt="Desenvolvimento web"/>
-                    </div>
-                    <div class="cf-card__content">
-                        <div class="cf-card__header">
-                            <h5>Expertise Total</h5>
-                        </div>
-                        <div class="cf-card__body">
-                            <p>Guie seu negócio com nossos consultores</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 220"><path fill="#000b76" fill-opacity="1" d="M0,160L120,154.7C240,149,480,139,720,144C960,149,1200,171,1320,181.3L1440,192L1440,320L1320,320C1200,320,960,320,720,320C480,320,240,320,120,320L0,320Z"></path></svg> -->
-        <!-- <div class="cf-container">
-            <div class="cf-container__left">
-                <h1>Quem sou eu?</h1>
-                <p>Meu nome é Antonio Marcos, sou desenvolvedor web e mobile, com foco em segurança e performance.</p>
-            </div>
-            <div class="cf-container__right">
-                <img src="./assets/img/antonio-marcos.jpg" alt="Antonio Marcos" class="cf-image"/>
-            </div>
-        </div> -->
-        <div class="cf-container" id="tecnologias">
-            <h4 class="showLeftToRight">
-                Tecnologias
-            </h4>
-            <div class="w-full flex flex-wrap showLeftToRight">
-                <div class="w-full flex-row flex-wrap flex ml-30 containerLogos">
-                    <img src="./assets/images/logos/angular_v17.png" alt="Angular V17" onmouseenter="showText('angularText')" onmouseleave="showText('angularText')" class="logoTechnologies"/>
-                    <img src="./assets/images/logos/spring-boot.png" alt="Spring Boot" onmouseenter="showText('springText')" onmouseleave="showText('springText')" class="logoTechnologies"/>
-                    <img src="./assets/images/logos/python.png" alt="Python" onmouseenter="showText('pythonText')" onmouseleave="showText('pythonText')" class="logoTechnologies"/>
-                    <img src="./assets/images/logos/electron.svg" alt="Electron" onmouseenter="showText('electronText')" onmouseleave="showText('electronText')" class="logoTechnologies"/>
-                </div>
+  <!-- Sticky Top Navigation -->
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="Marcos Queiroz Home">
+      <span class="brand__mark">AM</span>
+      <span class="brand__name">Marcos Queiroz</span>
+      <span class="brand__tag">// @am-castro</span>
+    </a>
 
-                <div class="containerTextOfTechnologies">
-                    <div class="hide textOfTechnologies" id="angularText">
-                        <p>Angular é uma ferramenta que ajuda a construir a parte visual e interativa de sites e aplicativos.</p>
-                    </div>
-                    <div class="hide textOfTechnologies" id="springText">
-                        <p>O Spring Boot é uma ferramenta que facilita a criação da parte "funcional" de sites e aplicativos, tornando o desenvolvimento mais eficiente e rápido.</p>
-                    </div>
-                    <div class="hide textOfTechnologies" id="pythonText">
-                        <p>Utilizamos o Python para criar scripts de automações.</p>
-                    </div>
-                    <div class="hide textOfTechnologies" id="electronText">
-                        <p>O Electron é uma plataforma de desenvolvimento que permite criar aplicativos desktop.</p>
-                    </div>
-                </div>
-                <!-- <img src="./assets/images/pc.jpg" alt="Antonio Marcos" class="cf-image"/> -->
-                <!-- <div class="cf-container__right">
-                </div> -->
+    <nav class="nav-links" aria-label="Seções do portfólio">
+      <a href="#inicio" data-i18n="nav.home">Início</a>
+      <a href="#sobre" data-i18n="nav.about">Sobre</a>
+      <a href="#skills" data-i18n="nav.skills">Skills</a>
+      <a href="#projetos" data-i18n="nav.projects">Projetos</a>
+      <a href="#servicos" data-i18n="nav.services">Serviços</a>
+      <a href="#contato" data-i18n="nav.contact">Contato</a>
+    </nav>
+
+    <div class="topbar-actions">
+      <button type="button" class="btn-auto" id="navAutoModeBtn" aria-label="Alternar Modo Automático">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span class="btn-label" data-i18n="nav.automode">Modo automático</span>
+      </button>
+
+      <div class="lang-switch" role="group" aria-label="Idioma">
+        <button type="button" data-lang-btn="pt" class="is-active" aria-pressed="true">PT</button>
+        <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Floating Auto Mode Showcase Bar -->
+  <aside class="auto-bar" id="autoModeBar" aria-live="polite">
+    <div class="auto-bar__top">
+      <div class="auto-bar__meta">
+        <span class="auto-bar__badge" data-i18n="auto.bar.label">MODO AUTOMÁTICO</span>
+        <span class="auto-bar__step" id="autoStepLabel">Boas-vindas &amp; Perfil</span>
+        <span class="auto-bar__counter" id="autoStepCounter">1/11</span>
+      </div>
+      <div class="auto-bar__controls">
+        <button type="button" id="autoPrevBtn" title="Anterior" aria-label="Capítulo anterior">◀</button>
+        <button type="button" id="autoPauseBtn" title="Pausar/Retomar" aria-label="Pausar ou retomar">❚❚</button>
+        <button type="button" id="autoNextBtn" title="Próximo" aria-label="Próximo capítulo">▶</button>
+        <button type="button" id="autoSpeedBtn" title="Velocidade" aria-label="Alterar velocidade">1x</button>
+        <button type="button" id="autoStopBtn" title="Encerrar" aria-label="Parar modo automático">✕</button>
+      </div>
+    </div>
+    <div class="auto-bar__track">
+      <div class="auto-bar__fill" id="autoProgressFill"></div>
+    </div>
+  </aside>
+
+  <!-- Main Split Layout: Editorial Portfolio + Fixed 3D Nokia Snake Console -->
+  <div class="workspace">
+    <main class="portfolio-stage">
+      <!-- HERO -->
+      <section class="section hero" id="inicio">
+        <div class="hero-grid">
+          <div>
+            <div class="status-chip">
+              <span class="status-chip__dot" aria-hidden="true"></span>
+              <span data-i18n="hero.badge">Desenvolvedor Sênior @ F13 Tecnologia • Fortaleza, CE</span>
             </div>
-        </div>
-        <div class="cf-container showLeftToRight" id="sobre">
-            <h4>
-                Sobre
-            </h4>
-            <div class="apresentationText">
-                <p>
-                    Olá! Me chamo Antonio Marcos Queiroz e sou um apaixonado desenvolvedor fullstack, dedicado a criar experiências digitais excepcionais para você e sua empresa.
-                </p>
-                <p>
-                    Se você está procurando um parceiro confiável para criar soluções digitais que impulsionem seu negócio, estou aqui para ajudar. Vamos construir algo incrível juntos!
-                </p>
-                <p>
-                    Entre em contato agora mesmo para começarmos a trabalhar na sua próxima grande ideia!
-                </p>
+
+            <h1 class="hero-title">
+              <span data-i18n="hero.title.pre">Engenharia de software com</span>
+              <span class="hero-title__accent" data-i18n="hero.title.accent">precisão, segurança e criatividade.</span>
+            </h1>
+
+            <p class="hero-subtitle" data-i18n-html="hero.subtitle">
+              Olá! Sou <strong>Antonio Marcos Queiroz</strong> (<code>@am-castro</code>), graduando em Ciência da Computação na <strong>UECE</strong>. Construo aplicações web, mobile e desktop de alto impacto com <strong>Angular</strong>, <strong>Java / Spring Boot</strong> e <strong>Figma</strong>.
+            </p>
+
+            <div class="hero-actions">
+              <button type="button" class="btn-primary" id="heroAutoModeBtn">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                <span class="btn-label" data-i18n="hero.cta.auto">Ativar Modo Automático</span>
+              </button>
+
+              <a class="btn-secondary" href="#projetos" data-i18n="hero.cta.projects">Explorar Projetos</a>
+
+              <a class="btn-secondary" href="https://github.com/am-castro" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                GitHub
+              </a>
+              <a class="btn-secondary" href="https://www.linkedin.com/in/angular-engineer/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                LinkedIn
+              </a>
             </div>
-        </div>
-        <div class="cf-container" id="contato">
-            <h4 class="showLeftToRight">
-                Contato (Em construção)
-            </h4>
-            <div class="cf-card w-full">
-                <div class="cf-card__content">
-                    <!-- <div class="cf-card__header">
-                        <h5></h5>
-                    </div> -->
-                    <div class="cf-card__body">
-                        <ul>
-                            <li>
-                                <a href="https://www.linkedin.com/in/angular-engineer/" target="_blank">
-                                    <span>LinkedIn</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="phone:+55 85 9 9999-9999">
-                                    <span>Telefone</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="mailto:antoniomarcos.job@gmail.com">
-                                    <span>Email</span>
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
+
+            <div class="hero-tip">
+              <span class="hero-tip__icon" aria-hidden="true">▣</span>
+              <span data-i18n-html="hero.game.hint">
+                <strong>Dica interativa:</strong> ative o <em>Modo Automático</em> para o portfólio apresentar minhas skills e projetos sozinho enquanto você joga <strong>Nokia Snake 3D</strong> ao lado com fases retrô.
+              </span>
             </div>
+          </div>
+
+          <figure class="avatar-frame" style="margin: 0;">
+            <img src="./assets/images/profile.jpeg" alt="Antonio Marcos Queiroz" />
+            <figcaption class="avatar-frame__tag">FORTALEZA • BR</figcaption>
+          </figure>
         </div>
+
+        <div class="hero-stats">
+          <div class="stat-card">
+            <span class="stat-card__label" data-i18n="hero.stat.role.label">Atuação</span>
+            <span class="stat-card__val" data-i18n="hero.stat.role.val">Dev Sênior</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-card__label" data-i18n="hero.stat.edu.label">Formação</span>
+            <span class="stat-card__val" data-i18n="hero.stat.edu.val">C. Computação • UECE</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-card__label" data-i18n="hero.stat.stack.label">Core Stack</span>
+            <span class="stat-card__val" data-i18n="hero.stat.stack.val">Angular • Java • TS</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SOBRE -->
+      <section class="section" id="sobre">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="about.eyebrow">01 // PERFIL</span>
+          <h2 class="section-title" data-i18n="about.title">Sobre mim</h2>
+        </div>
+
+        <div class="about-copy">
+          <p data-i18n-html="about.p1"></p>
+          <p data-i18n-html="about.p2"></p>
+          <p data-i18n-html="about.p3"></p>
+        </div>
+
+        <div class="about-pillars">
+          <article class="pillar-card">
+            <h3 data-i18n="about.card1.title">F13 Tecnologia</h3>
+            <p data-i18n="about.card1.desc"></p>
+          </article>
+          <article class="pillar-card">
+            <h3 data-i18n="about.card2.title">UECE • Fortaleza</h3>
+            <p data-i18n="about.card2.desc"></p>
+          </article>
+          <article class="pillar-card">
+            <h3 data-i18n="about.card3.title">Foco em IA &amp; UX</h3>
+            <p data-i18n="about.card3.desc"></p>
+          </article>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section class="section" id="skills">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="skills.eyebrow">02 // ARSENAL TÉCNICO</span>
+          <h2 class="section-title" data-i18n="skills.title">Skills &amp; Stack</h2>
+          <p class="section-subtitle" data-i18n="skills.subtitle"></p>
+        </div>
+
+        <div class="filter-row" id="skillTabs" role="tablist" aria-label="Categorias de habilidades"></div>
+        <div class="skills-grid" id="skillsGrid"></div>
+      </section>
+
+      <!-- PROJETOS -->
+      <section class="section" id="projetos">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="projects.eyebrow">03 // PORTFÓLIO</span>
+          <h2 class="section-title" data-i18n="projects.title">Projetos &amp; Soluções</h2>
+          <p class="section-subtitle" data-i18n="projects.subtitle"></p>
+        </div>
+
+        <div class="filter-row" id="projectFilters" aria-label="Filtro de projetos"></div>
+        <div class="projects-grid" id="projectsGrid"></div>
+      </section>
+
+      <!-- SERVIÇOS -->
+      <section class="section" id="servicos">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="services.eyebrow">04 // COMO POSSO AJUDAR</span>
+          <h2 class="section-title" data-i18n="services.title">Serviços</h2>
+          <p class="section-subtitle" data-i18n="services.subtitle"></p>
+        </div>
+
+        <div class="services-grid" id="servicesGrid"></div>
+      </section>
+
+      <!-- CONTATO -->
+      <section class="section" id="contato">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="contact.eyebrow">05 // VAMOS CONVERSAR</span>
+          <h2 class="section-title" data-i18n="contact.title">Pronto para construir algo incrível?</h2>
+          <p class="section-subtitle" data-i18n="contact.subtitle"></p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-links">
+            <div class="contact-card">
+              <div>
+                <span class="contact-card__label">Email</span>
+                <a class="contact-card__val" href="mailto:antoniomarcos.job@gmail.com">antoniomarcos.job@gmail.com</a>
+              </div>
+              <button type="button" class="btn-mini" id="copyEmailBtn">
+                <span data-i18n="contact.copy">Copiar e-mail</span>
+              </button>
+            </div>
+
+            <a class="contact-card" href="https://www.linkedin.com/in/angular-engineer/" target="_blank" rel="noopener noreferrer">
+              <div>
+                <span class="contact-card__label">LinkedIn</span>
+                <span class="contact-card__val">linkedin.com/in/angular-engineer</span>
+              </div>
+              <span class="btn-mini">↗</span>
+            </a>
+
+            <a class="contact-card" href="https://github.com/am-castro" target="_blank" rel="noopener noreferrer">
+              <div>
+                <span class="contact-card__label">GitHub</span>
+                <span class="contact-card__val">github.com/am-castro</span>
+              </div>
+              <span class="btn-mini">↗</span>
+            </a>
+
+            <div class="contact-card">
+              <div>
+                <span class="contact-card__label">Base</span>
+                <span class="contact-card__val">Fortaleza, Ceará — Brasil</span>
+              </div>
+              <span class="btn-mini">UTC-3</span>
+            </div>
+          </div>
+
+          <form class="contact-form" id="quickMailForm">
+            <h3 data-i18n="contact.form.title">Mensagem rápida</h3>
+            <input type="text" id="contactName" required data-i18n-placeholder="contact.form.name" placeholder="Seu nome" />
+            <input type="text" id="contactSubject" required data-i18n-placeholder="contact.form.subject" placeholder="Assunto (ex: Projeto Angular / Consultoria)" />
+            <textarea id="contactMessage" rows="4" required data-i18n-placeholder="contact.form.message" placeholder="Conte um pouco sobre sua ideia..."></textarea>
+            <button type="submit" class="btn-primary" style="justify-content:center;" data-i18n="contact.form.send">
+              Abrir no cliente de e-mail
+            </button>
+          </form>
+        </div>
+
+        <footer class="portfolio-footer">
+          <span data-i18n="footer.credit">Desenvolvido por Marcos Queiroz (@am-castro) • Fortaleza, CE</span>
+          <span>Three.js 3D • Web Audio API</span>
+        </footer>
+      </section>
     </main>
-    <footer>
-        <div class="cf-container cf-footer">
-            <h3 class="w-full around">
-                Marcos Queiroz
-            </h3>
-            <div class="w-full center gap-2">
-                <a href="https://www.linkedin.com/in/angular-engineer/" target="_blank">
-                    <img src="./assets/images/logos/linkedln.png" height="38px" width="38px">
-                </a>
-                <!-- <a href="https://facebook.com/antonio.marcos.queiroz" target="_blank"> -->
-                    <!-- <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="28" height="28" viewBox="0,0,256,256">
-                        <g fill="#ffffff" fill-rule="nonzero" stroke="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="10" stroke-dasharray="" stroke-dashoffset="0" font-family="none" font-weight="none" font-size="none" text-anchor="none" style="mix-blend-mode: normal"><g transform="scale(5.12,5.12)"><path d="M9,4c-2.74952,0 -5,2.25048 -5,5v32c0,2.74952 2.25048,5 5,5h16.83203c0.10799,0.01785 0.21818,0.01785 0.32617,0h5.67383c0.10799,0.01785 0.21818,0.01785 0.32617,0h8.8418c2.74952,0 5,-2.25048 5,-5v-32c0,-2.74952 -2.25048,-5 -5,-5zM9,6h32c1.66848,0 3,1.33152 3,3v32c0,1.66848 -1.33152,3 -3,3h-8v-14h3.82031l1.40039,-7h-5.2207v-2c0,-0.55749 0.05305,-0.60107 0.24023,-0.72266c0.18718,-0.12159 0.76559,-0.27734 1.75977,-0.27734h3v-5.63086l-0.57031,-0.27149c0,0 -2.29704,-1.09766 -5.42969,-1.09766c-2.25,0 -4.09841,0.89645 -5.28125,2.375c-1.18284,1.47855 -1.71875,3.45833 -1.71875,5.625v2h-3v7h3v14h-16c-1.66848,0 -3,-1.33152 -3,-3v-32c0,-1.66848 1.33152,-3 3,-3zM32,15c2.07906,0 3.38736,0.45846 4,0.70117v2.29883h-1c-1.15082,0 -2.07304,0.0952 -2.84961,0.59961c-0.77656,0.50441 -1.15039,1.46188 -1.15039,2.40039v4h4.7793l-0.59961,3h-4.17969v16h-4v-16h-3v-3h3v-4c0,-1.83333 0.46409,-3.35355 1.28125,-4.375c0.81716,-1.02145 1.96875,-1.625 3.71875,-1.625z"></path></g></g>
-                        </svg>
-                </a> -->
-            </div>
-            <div class="w-full center">
-                <p>Desenvolvido por <a href="https://www.linkedin.com/in/angular-engineer/" class="underline">Marcos Queiroz</a></p>
-            </div>
+
+    <!-- PINNED 3D NOKIA 3310 SNAKE CONSOLE -->
+    <aside class="console-stage" id="snakeConsolePanel" aria-label="Console Nokia 3310 Snake 3D">
+      <div class="nokia-shell">
+        <div class="nokia-top">
+          <div class="nokia-brand">
+            <span class="nokia-speaker" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span class="nokia-model" data-i18n="game.model">NOKIA 3310 // 3D MATRIX</span>
+          </div>
+          <div class="nokia-top-btns">
+            <button type="button" class="nokia-chip-btn" id="btnCamera" title="Alternar câmera 3D">3D ISO</button>
+            <button type="button" class="nokia-chip-btn" id="btnSound" title="Alternar som retrô">SFX ON</button>
+            <button type="button" class="nokia-chip-btn mobile-close-btn" id="mobileCloseConsole" data-i18n="game.mobileClose">Fechar</button>
+          </div>
         </div>
-    </footer>
+
+        <div class="lcd-bezel">
+          <div class="lcd-hud">
+            <div>
+              <span class="lcd-stat__k" data-i18n="game.score">PONTOS</span>
+              <span class="lcd-stat__v" id="hudScore">0000</span>
+            </div>
+            <div>
+              <span class="lcd-stat__k" data-i18n="game.best">RECORDE</span>
+              <span class="lcd-stat__v" id="hudBest">0000</span>
+            </div>
+            <div>
+              <span class="lcd-stat__k" data-i18n="game.stage">FASE</span>
+              <span class="lcd-stat__v" id="hudStage">1/5</span>
+            </div>
+            <div>
+              <span class="lcd-stat__k" data-i18n="game.goal">META</span>
+              <span class="lcd-stat__v" id="hudGoal">0/5</span>
+            </div>
+          </div>
+
+          <div class="lcd-stage-strip">
+            <span class="lcd-stage-name" id="hudStageName">Clássico Aberto</span>
+            <div class="stage-pills" id="stagePills" aria-label="Selecionar fase"></div>
+          </div>
+
+          <div class="stage-progress" aria-hidden="true">
+            <div class="stage-progress__fill" id="stageProgressFill"></div>
+          </div>
+
+          <div class="snake-viewport" id="snakeViewport">
+            <canvas id="snakeCanvas" aria-label="Arena 3D do jogo da cobrinha Nokia"></canvas>
+            <span class="bonus-badge" id="bonusIndicator" hidden>★ BONUS +35</span>
+            <div class="lcd-fact-ticker" id="lcdFactTicker" aria-live="polite"></div>
+
+            <div class="game-overlay" id="gameOverlay">
+              <h2 class="game-overlay__title" id="overlayTitle">SNAKE 3D RETRÔ</h2>
+              <p class="game-overlay__sub" id="overlaySub">5 fases estilo Nokia clássico • Use WASD, Setas ou o D-Pad</p>
+              <button type="button" class="game-overlay__btn" id="overlayActionBtn">INICIAR JOGO</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="nokia-deck">
+          <div class="nokia-action-col">
+            <div class="nokia-action-row">
+              <button type="button" class="nokia-softkey" id="btnPauseGame" data-i18n="game.pause">PAUSAR</button>
+              <button type="button" class="nokia-softkey" id="btnRestartGame" data-i18n="game.restart">REINICIAR</button>
+            </div>
+            <button type="button" class="btn-auto nokia-auto-btn" id="consoleAutoModeBtn">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span class="btn-label" data-i18n="game.autoBtn">Modo Automático do Portfólio</span>
+            </button>
+          </div>
+
+          <div class="dpad" aria-label="Controles direcionais">
+            <button type="button" class="dpad-btn dpad-btn--up" data-dir="up" aria-label="Cima">▲</button>
+            <button type="button" class="dpad-btn dpad-btn--left" data-dir="left" aria-label="Esquerda">◀</button>
+            <button type="button" class="dpad-btn dpad-btn--ok" id="dpadOkBtn" aria-label="Iniciar ou Pausar">OK</button>
+            <button type="button" class="dpad-btn dpad-btn--right" data-dir="right" aria-label="Direita">▶</button>
+            <button type="button" class="dpad-btn dpad-btn--down" data-dir="down" aria-label="Baixo">▼</button>
+          </div>
+        </div>
+
+        <p class="controls-hint" data-i18n="game.controlsHint">Setas / WASD para mover • Espaço pausa • R reinicia</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Floating Mobile Button to open 3D Snake Drawer -->
+  <button type="button" class="mobile-game-fab" id="mobileGameFab">
+    <span aria-hidden="true">▣</span>
+    <span data-i18n="game.mobileOpen">Jogar Snake 3D</span>
+  </button>
+
+  <script type="module" src="./assets/js/main.js"></script>
 </body>
-<script src="./assets/js/jquery.min.js"></script>
-<script src="./assets/js/cf.animations.js"></script>
 </html>
