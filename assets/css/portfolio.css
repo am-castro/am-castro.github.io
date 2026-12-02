@@ -565,7 +565,7 @@ code {
 
 .contrib-grid {
   display: grid;
-  grid-template-columns: repeat(28, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--contrib-cols, 28), minmax(0, 1fr));
   grid-template-rows: repeat(5, 11px);
   grid-auto-flow: column;
   gap: 3px;
@@ -1457,7 +1457,7 @@ code {
   }
 
   .contrib-grid {
-    grid-template-columns: repeat(28, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--contrib-cols, 28), minmax(0, 1fr));
     grid-template-rows: repeat(5, 8px);
     gap: 2px;
   }

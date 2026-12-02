@@ -12,33 +12,58 @@ let highlightedStackGroup = null;
 let snake = null;
 let autoMode = null;
 
+const CONTRIB_TEXT = 'ANTONIO MARCOS';
+const CONTRIB_FONT = {
+  A: ['010', '101', '111', '101', '101'],
+  N: ['101', '111', '111', '111', '101'],
+  T: ['111', '010', '010', '010', '010'],
+  O: ['010', '101', '101', '101', '010'],
+  I: ['1', '1', '1', '1', '1'],
+  M: ['10001', '11011', '10101', '10001', '10001'],
+  R: ['110', '101', '110', '101', '101'],
+  C: ['011', '100', '100', '100', '011'],
+  S: ['011', '100', '010', '001', '110'],
+  ' ': ['00', '00', '00', '00', '00']
+};
+
+function buildContribColumns(text) {
+  const columns = [];
+  [...text].forEach((ch, i) => {
+    const glyph = CONTRIB_FONT[ch];
+    if (!glyph) return;
+    if (i > 0) columns.push([0, 0, 0, 0, 0]);
+    for (let x = 0; x < glyph[0].length; x++) {
+      columns.push(glyph.map((row) => Number(row[x])));
+    }
+  });
+  return columns;
+}
+
 function renderContributionGraph() {
   const grid = document.getElementById('contribGrid');
   if (!grid) return;
-  // Deterministic classic GitHub-style contribution mosaic (28 cols x 5 rows = 140 cells)
-  const cols = 28;
   const rows = 5;
+  const margin = 1;
+  const textCols = buildContribColumns(CONTRIB_TEXT);
+  const empty = [0, 0, 0, 0, 0];
+  const columns = [...Array(margin).fill(empty), ...textCols, ...Array(margin).fill(empty)];
   const cells = [];
-  for (let c = 0; c < cols; c++) {
+  columns.forEach((col, c) => {
     for (let r = 0; r < rows; r++) {
-      const seed = (c * 17 + r * 31 + (c ^ r) * 7) % 19;
-      let level = 0;
-      if (seed > 15) level = 4;
-      else if (seed > 11) level = 3;
-      else if (seed > 7) level = 2;
-      else if (seed > 4) level = 1;
+      // Deterministic mix of green shades for lit pixels
+      const level = col[r] ? 2 + ((c * 3 + r * 5) % 3) : 0;
       cells.push(`<span class="contrib-cell l${level}" data-idx="${c * rows + r}"></span>`);
     }
-  }
+  });
+  grid.style.setProperty('--contrib-cols', columns.length);
   grid.innerHTML = cells.join('');
 }
 
 function pulseContributionCell() {
-  const cells = document.querySelectorAll('#contribGrid .contrib-cell');
+  const cells = document.querySelectorAll('#contribGrid .contrib-cell:not(.l0)');
   if (!cells.length) return;
   const target = cells[Math.floor(Math.random() * cells.length)];
-  target.classList.remove('l0', 'l1', 'l2', 'l3');
-  target.classList.add('l4', 'is-pop');
+  target.classList.add('is-pop');
   setTimeout(() => target.classList.remove('is-pop'), 520);
 }
 
